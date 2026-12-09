@@ -28,7 +28,7 @@ Proyek AoL mata kuliah Artificial Intelligence (COMP6468031), School of Computer
 
 Dataset asli: D. Chen, Online Retail, UCI Machine Learning Repository, 2015, https://doi.org/10.24432/C5BW33 (lisensi CC BY 4.0).
 
-Salinan dataset yang dipakai: [link Google Drive]
+Salinan dataset yang dipakai: https://drive.google.com/drive/folders/1EqpV3AFIiRim-MOY2axi7GkkcRunQpFs
 
 File Online Retail.xlsx hanya dibutuhkan untuk melatih ulang model. Simpan di folder data. Aplikasi bisa langsung dijalankan tanpa file ini karena model dan hasilnya sudah tersedia.
 
