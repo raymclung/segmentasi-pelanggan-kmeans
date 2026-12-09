@@ -33,7 +33,7 @@ SETIA = {
 TIDAK_AKTIF = {
     "nama": "Pelanggan Tidak Aktif",
     "warna": "#9A3B3B",
-    "ciri": "Sudah berbulan bulan tidak belanja dan biasanya hanya pernah belanja sekali.",
+    "ciri": "Sudah berbulan-bulan tidak belanja dan biasanya hanya pernah belanja sekali.",
     "strategi": [
         "Kirim kampanye ajakan kembali dengan diskon yang berlaku singkat.",
         "Tanyakan alasan berhenti belanja lewat survei singkat.",
@@ -280,7 +280,7 @@ with tab_unggah:
             _, fitur, _ = siapkan_fitur(rfm)
             _, label = clustering(fitur, K)
             rfm["Segmen"] = label
-            st.info("Segmen diurutkan dari rata rata nilai belanja terbesar. Periksa kembali apakah nama segmen sesuai dengan ciri pelanggan di kartu.")
+            st.info("Segmen diurutkan dari rata-rata nilai belanja terbesar. Periksa kembali apakah nama segmen sesuai dengan ciri pelanggan di kartu.")
             tampilkan(rfm, mata_uang, "unggah")
 
 with tab_prediksi:
