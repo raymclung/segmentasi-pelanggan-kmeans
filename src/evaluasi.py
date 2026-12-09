@@ -13,8 +13,8 @@ from sklearn.model_selection import train_test_split
 folder = Path(__file__).resolve().parent.parent
 folder_hasil = folder / "hasil"
 NAMA = {
-    3: ["Setia", "Potensial", "Tidak Aktif"],
-    4: ["Setia", "Potensial", "Baru", "Tidak Aktif"],
+    3: ["Loyal", "Potential", "Inactive"],
+    4: ["Loyal", "Potential", "New", "Inactive"],
 }
 JUDUL_MODEL = {"neural": "Neural Network", "random": "Random Forest", "logistic": "Logistic Regression"}
 
@@ -37,8 +37,8 @@ if __name__ == "__main__":
 
     gbr, ax = plt.subplots(figsize=(6, 5))
     ConfusionMatrixDisplay.from_predictions(y_uji, tebak, display_labels=nama, cmap="Greys", ax=ax, colorbar=False)
-    ax.set_xlabel("Prediksi model")
-    ax.set_ylabel("Segmen sebenarnya (K-Means)")
+    ax.set_xlabel("Predicted segment")
+    ax.set_ylabel("Actual segment (K-Means)")
     ax.set_title(f"Confusion Matrix {JUDUL_MODEL[model]} (k = {k})")
     gbr.tight_layout()
     gbr.savefig(folder_hasil / f"k{k}_confusion_{model}.png", dpi=150)

@@ -46,11 +46,11 @@ if __name__ == "__main__":
     gbr, (kiri, kanan) = plt.subplots(1, 2, figsize=(11, 4))
     kiri.plot(list(daftar_k), inertia, marker="o", color="black")
     kiri.set_title("Elbow Method")
-    kiri.set_xlabel("Jumlah cluster (k)")
+    kiri.set_xlabel("Number of clusters (k)")
     kiri.set_ylabel("Inertia")
     kanan.plot(list(daftar_k), siluet, marker="o", color="black")
     kanan.set_title("Silhouette Score")
-    kanan.set_xlabel("Jumlah cluster (k)")
+    kanan.set_xlabel("Number of clusters (k)")
     kanan.set_ylabel("Silhouette Score")
     for ax in (kiri, kanan):
         ax.set_xticks(list(daftar_k))

@@ -12,17 +12,17 @@ from sklearn.model_selection import train_test_split
 folder = Path(__file__).resolve().parent.parent
 folder_hasil = folder / "hasil"
 folder_paper = folder_hasil / "paper"
-NAMA = ["Setia", "Potensial", "Baru", "Tidak Aktif"]
+NAMA = ["Loyal", "Potential", "New", "Inactive"]
 
 plt.rcParams.update({"font.family": "Times New Roman", "font.size": 8, "axes.titlesize": 8})
 
 
-def koma(nilai, _=None):
-    return f"{nilai:g}".replace(".", ",")
+def desimal(nilai, _=None):
+    return f"{nilai:g}"
 
 
 def ribuan(nilai, _=None):
-    return f"{nilai:,.0f}".replace(",", ".")
+    return f"{nilai:,.0f}"
 
 
 def elbow():
@@ -34,9 +34,9 @@ def elbow():
     atas.set_title("(a) Elbow Method")
     bawah.plot(data["k"], data["Silhouette"], marker="o", markersize=3, color="black")
     bawah.set_ylabel("Silhouette Score")
-    bawah.set_xlabel("Jumlah cluster (k)")
+    bawah.set_xlabel("Number of clusters (k)")
     bawah.set_title("(b) Silhouette Score")
-    bawah.yaxis.set_major_formatter(koma)
+    bawah.yaxis.set_major_formatter(desimal)
     for ax in (atas, bawah):
         ax.set_xticks(data["k"])
         ax.grid(alpha=0.3)
@@ -50,18 +50,18 @@ def segmen():
     gbr, (atas, bawah) = plt.subplots(2, 1, figsize=(3.4, 3.5), gridspec_kw={"height_ratios": [1, 1.5]})
     atas.barh(NAMA[::-1], jumlah[::-1], color="#4a6fa5")
     for i, n in enumerate(jumlah[::-1]):
-        atas.text(n + 15, i, f"{n:,}".replace(",", "."), va="center")
+        atas.text(n + 15, i, f"{n:,}", va="center")
     atas.set_xlim(0, jumlah.max() * 1.18)
     atas.xaxis.set_major_formatter(ribuan)
-    atas.set_xlabel("Jumlah pelanggan")
-    atas.set_title("(a) Jumlah pelanggan per segmen")
+    atas.set_xlabel("Number of customers")
+    atas.set_title("(a) Customers per segment")
     for i, n in enumerate(NAMA):
         d = data[data["Segmen"] == i]
         bawah.scatter(d["Recency"], d["Monetary"], s=2, alpha=0.6, label=n)
     bawah.set_yscale("log")
-    bawah.set_xlabel("Recency (hari)")
-    bawah.set_ylabel("Monetary (£, skala log)")
-    bawah.set_title("(b) Sebaran pelanggan per segmen")
+    bawah.set_xlabel("Recency (days)")
+    bawah.set_ylabel("Monetary (£, log scale)")
+    bawah.set_title("(b) Customer distribution per segment")
     bawah.legend(markerscale=4, fontsize=7, loc="upper right")
     gbr.tight_layout()
     gbr.savefig(folder_paper / "segmen.png", dpi=300)
@@ -76,8 +76,8 @@ def confusion():
     _, x_uji, _, y_uji = train_test_split(fitur, label, test_size=0.2, stratify=label, random_state=42)
     gbr, ax = plt.subplots(figsize=(3.2, 2.9))
     ConfusionMatrixDisplay.from_predictions(y_uji, clf.predict(x_uji), display_labels=NAMA, cmap="Greys", ax=ax, colorbar=False)
-    ax.set_xlabel("Prediksi Neural Network")
-    ax.set_ylabel("Segmen hasil K-Means")
+    ax.set_xlabel("Neural Network prediction")
+    ax.set_ylabel("K-Means segment")
     gbr.tight_layout()
     gbr.savefig(folder_paper / "confusion_neural.png", dpi=300)
 
